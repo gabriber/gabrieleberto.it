@@ -1357,6 +1357,16 @@ main {
     overscroll-behavior-y: auto;
   }
 
+  /* 1148: fuori dalla Home lo scroll verticale non deve innescare
+     azioni di navigazione native al limite dello scrollport. La Home
+     conserva il proprio pull-to-refresh nativo. */
+  html:not(.intro-scroll-locked) {
+    overscroll-behavior-y: contain;
+  }
+  html:has(body.privacy-active1141) {
+    overscroll-behavior-y: contain;
+  }
+
   body {
     min-height: 100svh;
     background: #050001;
@@ -16971,11 +16981,12 @@ html body #editorialShell #contatti .contact-lines .contact-meeting-list {margin
 html body #editorialShell #contatti .contact-lines .contact-meeting-list li,
 html body #editorialShell #contatti .contact-direct-lines > .contact-direct-row {display:block; margin-block:0!important; line-height:inherit;}
 html body #editorialShell #contatti .contact-lines .contact-meeting-list li {display:list-item;}
-/* Independent scrollable privacy view. The existing header/video are not duplicated. */
+/* 1150: terza schermata nello stesso main; opacita gestita solo da SiteScreenFade1089. */
 #privacyView1141[hidden] {display:none!important;}
-#privacyView1141 {position:fixed; inset:0; z-index:15; overflow:auto; overscroll-behavior:contain; background:rgba(23,25,29,.91); color:#EAE7E3; font-family:var(--sans); opacity:0; transition:opacity 600ms cubic-bezier(.45,0,.2,1); scrollbar-gutter:stable;}
-#privacyView1141.is-visible1141 {opacity:1;}
-body.is-global-reading-light #privacyView1141 {background:linear-gradient(180deg,rgba(211,219,211,.96),rgba(207,214,205,.96) 50%,rgba(199,208,199,.97));color:#161B1C;}
+#privacyView1141 {position:fixed; inset:0; z-index:15; overflow:auto; overscroll-behavior:contain; background:rgb(23,25,29); color:#EAE7E3; font-family:var(--sans); scrollbar-gutter:stable;}
+/* Il video non partecipa alle schermate di lettura Privacy; torna nel motore Home. */
+body.privacy-active1141 .video-layer {visibility:hidden;}
+body.is-global-reading-light #privacyView1141 {background:linear-gradient(180deg,rgb(211,219,211),rgb(207,214,205) 50%,rgb(199,208,199));color:#161B1C;}
 #privacyView1141 .privacy-main {position:relative; width:min(calc(100% - 64px),1040px); margin:0 auto; padding:calc(var(--privacy-header-height1141,96px) + 26px) 0 52px; font-family:var(--sans); font-size:18px; line-height:1.58;}
 #privacyView1141 h1,#privacyView1141 h2 {font-family:"Noto Serif",Georgia,serif; color:inherit; line-height:1.2; margin:0;}
 #privacyView1141 h1 {font-size:42px; text-align:center;}
@@ -16992,16 +17003,14 @@ body.is-global-reading-light #privacyView1141 .privacy-divider1141 {content:url(
 #menuToggle {position:relative;}
 #menuToggle .privacy-return1143 {position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);opacity:0;pointer-events:none;color:#fff;}
 #menuToggle .privacy-return1143 path {fill:none;stroke:#fff;stroke-width:2.647058823529412;stroke-linecap:round;stroke-linejoin:round;}
-html body.privacy-active1141 #menuToggle .privacy-return1143 {opacity:1;}
-html body.privacy-active1141 #menuToggle span {opacity:0!important;}
+html body #menuToggle.privacy-return-active1150 .privacy-return1143 {opacity:1;}
+html body #menuToggle.privacy-return-active1150 span {opacity:0!important;}
 /* 1145: durante il morph l'SVG riproduce i segmenti originali; nessun crossfade. */
 html body #menuToggle.privacy-morph1145 span {visibility:hidden!important;transition:none!important;}
 html body #menuToggle.privacy-morph1145 .privacy-return1143 {opacity:1!important;}
 html body #menuToggle.privacy-morph1145 .privacy-return1143 > path:first-child {visibility:hidden;}
 @media(max-width:800px){#menuToggle .privacy-return1143{width:26px;height:26px;}#menuToggle .privacy-return1143 path{stroke-width:2.307692307692308;}}
-/* La testata esistente resta fuori dallo scroller. */
-html body.privacy-active1141 #siteHeader {position:fixed!important;top:0!important;left:0!important;right:0!important;display:flex!important;opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important;pointer-events:auto!important;z-index:20!important;}
-html body.privacy-active1141 #siteHeader :is(.header-brand,.menu-toggle,.header-reading-theme-toggle){pointer-events:auto!important;}
+/* La testata e la sua visibilita appartengono alla schermata di lettura comune. */
 /* Stesso scroller nativo e colori del lettore 0944. */
 #privacyView1141 {top:var(--privacy-header-height1141,96px);scrollbar-color:#E7C783 rgba(255,243,221,.13);}
 body.is-global-reading-light #privacyView1141 {scrollbar-color:rgba(61,69,65,.60) rgba(61,69,65,.13)!important;}
