@@ -17024,3 +17024,16 @@ html body.privacy-active1141 #glassMenu {visibility:hidden!important;pointer-eve
 html body.privacy-active1141 #playVideo {visibility:hidden!important;}
 @media(max-width:800px){#privacyView1141 {scrollbar-width:none;scrollbar-gutter:auto;} #privacyView1141::-webkit-scrollbar{display:none;} #privacyView1141 .privacy-main {width:calc(100% - 36px);padding-top:20px;font-size:16px;} #privacyView1141 h1{font-size:30px;} #privacyView1141 h2{font-size:21px;} #privacyView1141 .privacy-subtitle{margin-bottom:32px;}}
 
+
+/* 1153: stato transitorio esclusivamente per chiusure mobile fuori schermo.
+   Nessuna animazione del riquadro invisibile, nessun nuovo livello grafico. */
+@media (max-width: 800px) {
+  html body.mobile-content #editorialShell :is(#formazione,#settori,#prospettiva,#fiducia,#articoli,#contatti).mobile-offscreen-close-1153,
+  html body.mobile-content #editorialShell :is(#formazione,#settori,#prospettiva,#fiducia,#articoli,#contatti).mobile-offscreen-close-1153 *,
+  html body.mobile-content #editorialShell :is(#formazione,#settori,#prospettiva,#fiducia,#articoli,#contatti).mobile-offscreen-close-1153::before,
+  html body.mobile-content #editorialShell :is(#formazione,#settori,#prospettiva,#fiducia,#articoli,#contatti).mobile-offscreen-close-1153::after,
+  html body.mobile-content #editorialShell :is(#formazione,#settori,#prospettiva,#fiducia,#articoli,#contatti).mobile-offscreen-close-1153 *::before,
+  html body.mobile-content #editorialShell :is(#formazione,#settori,#prospettiva,#fiducia,#articoli,#contatti).mobile-offscreen-close-1153 *::after {
+    transition: none !important;
+  }
+}
