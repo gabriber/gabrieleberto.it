@@ -604,7 +604,7 @@ main {
 }
 
 #contatti .contact-meeting-list li::marker {
-  color: var(--oro-light);
+  color: currentColor;
   font-size: .82em;
 }
 
@@ -1357,11 +1357,10 @@ main {
     overscroll-behavior-y: auto;
   }
 
-  /* 1148: fuori dalla Home lo scroll verticale non deve innescare
-     azioni di navigazione native al limite dello scrollport. La Home
-     conserva il proprio pull-to-refresh nativo. */
+  /* 1155: Home e Contenuti consentono il pull-to-refresh nativo.
+     Il ritorno automatico alla Home resta eliminato dal motore JS. */
   html:not(.intro-scroll-locked) {
-    overscroll-behavior-y: contain;
+    overscroll-behavior-y: auto;
   }
   html:has(body.privacy-active1141) {
     overscroll-behavior-y: contain;
@@ -1847,7 +1846,8 @@ main {
   }
 
   .section-richtext p,
-  .section-richtext li {
+  .section-richtext li,
+  .section-richtext .contact-lines {
     width: auto;
     max-width: none;
     font-size: clamp(1rem, 4vw, 1.05rem);
@@ -9463,6 +9463,10 @@ body.is-global-reading-light .glass-menu a {
     text-overflow: clip !important;
     white-space: normal !important;
   }
+  /* 1154 — a capo editoriale solo nelle anteprime di Settori e Prospettiva. */
+  body.desktop-grid-layout #editorialShell :is(#settori,#prospettiva).unified-panel-card .unified-clean-preview {
+    white-space: pre-line !important;
+  }
 
   body.desktop-grid-layout #editorialShell .unified-panel-card > .desktop-focus-close {
     position: absolute !important;
@@ -15446,10 +15450,6 @@ html.reading-theme-slide-active #contatti { view-transition-name: tema-contatti;
       linear-gradient(90deg, rgba(17,17,17,.72) 0%, rgba(17,17,17,.48) 38%, rgba(17,17,17,.16) 72%, rgba(17,17,17,0) 100%) !important;
   }
 }
-html body.is-global-reading-light #editorialShell #contatti.is-reading-light .contact-meeting-list li::marker,
-html body #editorialShell #contatti.is-reading-light .contact-meeting-list li::marker {
-  color: #111111 !important;
-}
 /* FINE 0936 TEST */
 
 
@@ -15488,8 +15488,10 @@ html body #editorialShell #articoli .article-entry-title > a.article-entry-link:
   cursor: pointer !important;
   pointer-events: auto !important;
 }
-html body #editorialShell #articoli .article-entry-title > a.article-entry-link:is(:hover,:focus-visible) {
-  background-size: 100% 1px !important;
+@media (min-width: 801px) {
+  html body #editorialShell #articoli .article-entry-title > a.article-entry-link:is(:hover,:focus-visible) {
+    background-size: 100% 1px !important;
+  }
 }
 html body #editorialShell #articoli .article-entry-title > a.article-entry-link::before,
 html body #editorialShell #articoli .article-entry-title > a.article-entry-link::after {
@@ -16956,20 +16958,25 @@ html.reading-article-theme-fade-0950::view-transition-new(root) {
   }
 }
 
-/* 1137 — Contatti: uniforma esclusivamente la tipografia dei recapiti
-   al corpo del riquadro. Colore e peso delle etichette, marker, margini
-   e decorazioni dei link restano quelli originali. */
-html body #editorialShell #contatti .contact-lines :is(p, li, a, span, .contact-label) {
+/* 1154 — Contatti: stessa tipografia del corpo, in entrambi i layout.
+   Le etichette conservano il peso e l'accento oro; i marker seguono il testo. */
+html body #editorialShell #contatti .contact-lines :is(p, ul, li, a, span) {
   font-family: inherit !important;
   font-size: inherit !important;
-}
-html body #editorialShell #contatti .contact-lines :is(p, li, a, span) {
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  word-spacing: inherit !important;
   color: inherit !important;
 }
-@media (min-width: 801px) {
-  html body.desktop-grid-layout #editorialShell #contatti .contact-lines :is(p, li, a, span, .contact-label) {
-    line-height: inherit !important;
-  }
+html body #editorialShell #contatti .contact-lines .contact-label {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+html body.is-global-reading-light #editorialShell #contatti.editorial-section.is-reading-light .contact-lines .contact-label {
+  color: #7a5418 !important;
 }
 
 /* 1143 — menu unico, misure verticali desktop 1142. */
