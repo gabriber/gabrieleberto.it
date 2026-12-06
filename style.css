@@ -10492,8 +10492,11 @@ body.is-global-reading-light .glass-menu a {
    ===================================================================== */
 @media (min-width: 801px) {
   body.desktop-grid-layout #editorialShell .unified-panel-card > img.unified-panel-divider {
-    left: calc(26px + var(--divider-physical-x, 0px)) !important;
-    top: calc(var(--restyle-divider-top, 159px) + var(--divider-physical-y, 0px)) !important;
+    left: 26px !important;
+    top: var(--restyle-divider-top, 159px) !important;
+    height: var(--divider-physical-height, 6px) !important;
+    image-rendering: pixelated;
+    transform: translate(var(--divider-physical-x, 0px), var(--divider-physical-y, 0px)) !important;
   }
 }
 
@@ -11418,10 +11421,12 @@ body.desktop-grid-layout {
     margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
+    /* 1159a: PNG e box nativi 87x6; allineamento del raster senza ricampionare lo sfondo. */
     background: url("linea_divisoria_bicolore_su_trasparenza.png?v=0775f") center / 87px 6px no-repeat !important;
+    image-rendering: pixelated;
+    transform: translateY(var(--mobile-divider-physical-y, 0px)) !important;
     box-shadow: none !important;
     pointer-events: none !important;
-    transform: none !important;
     z-index: 4 !important;
   }
   body.mobile-content #editorialShell #formazione .formation-standalone-title::after {
@@ -11524,7 +11529,10 @@ body.desktop-grid-layout {
     width: 87px !important;
     height: 6px !important;
     margin-top: 16px !important;
+    /* 1159a: PNG e box nativi 87x6; allineamento del raster senza ricampionare lo sfondo. */
     background: url("linea_divisoria_bicolore_su_trasparenza.png?v=0775f") center / 87px 6px no-repeat !important;
+    image-rendering: pixelated;
+    transform: translateY(var(--mobile-divider-physical-y, 0px)) !important;
     box-shadow: none !important;
     pointer-events: none !important;
   }
@@ -15271,17 +15279,18 @@ html.reading-theme-slide-active #contatti { view-transition-name: tema-contatti;
   .unified-heading-rigid > img.unified-panel-divider {
     display: block !important;
     position: absolute !important;
-    left: calc(26px + var(--divider-physical-x, 0px)) !important;
-    top: calc(var(--restyle-divider-top, 159px) + var(--divider-physical-y, 0px)) !important;
+    left: 26px !important;
+    top: var(--restyle-divider-top, 159px) !important;
     width: 87px !important;
-    height: 6px !important;
+    height: var(--divider-physical-height, 6px) !important;
     margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
     background: none !important;
     z-index: 8 !important;
     pointer-events: none !important;
-    transform: none !important;
+    image-rendering: pixelated;
+    transform: translate(var(--divider-physical-x, 0px), var(--divider-physical-y, 0px)) !important;
     transition: none !important;
   }
 
