@@ -9457,15 +9457,13 @@ body.is-global-reading-light .glass-menu a {
     display: grid !important;
   }
 
-  body.desktop-grid-layout #editorialShell .unified-panel-card .unified-clean-preview {
+  /* 1175: quattro righe editoriali fisse nei sei riquadri desktop.
+     Nessun ritorno a capo automatico o taglio di parole nell'anteprima. */
+  body.desktop-grid-layout #editorialShell .unified-panel-card .unified-panel-text > p.unified-clean-preview:not([hidden]) {
     display: block !important;
     overflow: visible !important;
     text-overflow: clip !important;
-    white-space: normal !important;
-  }
-  /* 1154 — a capo editoriale solo nelle anteprime di Settori e Prospettiva. */
-  body.desktop-grid-layout #editorialShell :is(#settori,#prospettiva).unified-panel-card .unified-clean-preview {
-    white-space: pre-line !important;
+    white-space: pre !important;
   }
 
   body.desktop-grid-layout #editorialShell .unified-panel-card > .desktop-focus-close {
@@ -15369,26 +15367,28 @@ html.reading-theme-slide-active #contatti { view-transition-name: tema-contatti;
     animation: none !important;
     will-change: auto !important;
   }
-  /* 0941: ripristino dell'impaginazione fluida: il testo aperto occupa
-     la porzione del pannello effettivamente disponibile. Articoli conserva
-     la larghezza minima iniziale, evitando il restringimento al clic. */
+  /* 1176: identica funzione geometrica della colonna nei due sensi.
+     Stato aperto stabilizzato e misurazione conservano la larghezza 0941.
+     L'anteprima 1175 resta invariata nei riquadri chiusi. */
   html body.desktop-grid-layout #editorialShell .unified-panel-card:is(
     .unified-panel-open, .unified-panel-measuring
   ):not(.is-article-reading) > .unified-content-layer .unified-panel-text {
     width: max(calc(50% - 98px), var(--panel-opening-text-min, 0px)) !important;
     max-width: max(calc(50% - 98px), var(--panel-opening-text-min, 0px)) !important;
   }
-  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.unified-panel-open:not(.is-article-reading)
+  html body.desktop-grid-layout #editorialShell .unified-panel-card:is(
+    .unified-panel-open:not(.unified-panel-settled), .unified-panel-closing
+  ):not(.unified-panel-measuring):not(.is-article-reading) > .unified-content-layer .unified-panel-text,
+  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card:is(
+    .unified-panel-open:not(.unified-panel-settled), .unified-panel-closing
+  ):not(.unified-panel-measuring):not(.is-article-reading) > .unified-content-layer .unified-panel-text {
+    width: var(--panel-motion-text-width1176, max(calc(50% - 98px), var(--panel-opening-text-min, 0px))) !important;
+    max-width: var(--panel-motion-text-width1176, max(calc(50% - 98px), var(--panel-opening-text-min, 0px))) !important;
+  }
+  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.unified-panel-open.unified-panel-settled:not(.is-article-reading)
     > .unified-content-layer .unified-panel-text {
     width: max(calc(50% - 98px), var(--panel-opening-text-min, 0px)) !important;
     max-width: max(calc(50% - 98px), var(--panel-opening-text-min, 0px)) !important;
-  }
-  /* In chiusura il testo segue il rapporto originale con la larghezza
-     corrente, senza poter superare quella registrata a pannello aperto. */
-  html body.desktop-grid-layout #editorialShell .unified-panel-card.unified-panel-closing:not(.is-article-reading)
-    > .unified-content-layer .unified-panel-text {
-    width: min(var(--panel-closing-text-max, 100%), calc(58% - 18px)) !important;
-    max-width: min(var(--panel-closing-text-max, 100%), calc(58% - 18px)) !important;
   }
   /* Il disegno dei due separatori Articoli è un pseudo-elemento reale
      NEL layer comune, non un canvas esterno alla pagina. */
