@@ -9453,6 +9453,7 @@ body.is-global-reading-light .glass-menu a {
   
 
   body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.unified-panel-open .articles-list:not([hidden]),
+  body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.unified-panel-closing .articles-list:not([hidden]),
   body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.unified-panel-measuring .articles-list:not([hidden]) {
     display: grid !important;
   }
@@ -15211,34 +15212,10 @@ html.reading-theme-slide-active #contatti { view-transition-name: tema-contatti;
 /* FINE 0927 */
 
 
-/* 0929 TEST — correzione isolata dei divisori dei tre pannelli inferiori.
-   La loro salita avviene tramite 'top' anziche' una traslazione 3D
-   dell'intero pannello. Stesse coordinate finali, durata ed easing.
-   Il divisore resta il PNG originale, senza canvas o duplicazioni.
-   Formazione e gli altri pannelli, i titoli, i contenuti e il lettore
-   Articoli restano invariati. */
-@media screen and (min-width: 801px) {
-  html body.desktop-grid-layout #editorialShell
-  .unified-panel-slot:is([data-unified-slot="fiducia"],[data-unified-slot="articoli"],[data-unified-slot="contatti"])
-  > .unified-panel-card {
-    transition:
-      left var(--panel-motion-duration) var(--panel-motion-easing),
-      top var(--panel-motion-duration) var(--panel-motion-easing),
-      width var(--panel-motion-duration) var(--panel-motion-easing),
-      height var(--panel-motion-duration) var(--panel-motion-easing),
-      border-color .34s cubic-bezier(.16,1,.3,1),
-      box-shadow .34s cubic-bezier(.16,1,.3,1) !important;
-  }
-  html body.desktop-grid-layout #editorialShell
-  .unified-panel-slot:is([data-unified-slot="fiducia"],[data-unified-slot="articoli"],[data-unified-slot="contatti"])
-  > .unified-panel-card.unified-panel-open:not(.unified-panel-measuring) {
-    top: var(--panel-open-shift-y) !important;
-    transform: none !important;
-  }
-  /* Il motore misura temporaneamente con transform inline;
-     non intervenire sui calcoli di misura e resize. */
-}
-/* FINE 0929 TEST */
+/* 1181 — I tre pannelli inferiori riusano il moto comune del pannello
+   (translate3d), con identica distanza, durata e curva. La 1180 ha già
+   reso locale la quota dei divisori. Non ricalcolare la posizione di
+   layout di ciascuna riga durante la salita; nessun nuovo layer. */
 
 
 /* ======================================================================
@@ -15367,28 +15344,22 @@ html.reading-theme-slide-active #contatti { view-transition-name: tema-contatti;
     animation: none !important;
     will-change: auto !important;
   }
-  /* 1176: identica funzione geometrica della colonna nei due sensi.
-     Stato aperto stabilizzato e misurazione conservano la larghezza 0941.
-     L'anteprima 1175 resta invariata nei riquadri chiusi. */
-  html body.desktop-grid-layout #editorialShell .unified-panel-card:is(
-    .unified-panel-open, .unified-panel-measuring
-  ):not(.is-article-reading) > .unified-content-layer .unified-panel-text {
-    width: max(calc(50% - 98px), var(--panel-opening-text-min, 0px)) !important;
-    max-width: max(calc(50% - 98px), var(--panel-opening-text-min, 0px)) !important;
+  /* 1181: la colonna usa la medesima funzione per tutta la vita del
+     pannello aperto, anche dopo settled. La misura resta quella 0941;
+     l'anteprima editoriale 1175 resta invariata a pannello chiuso. */
+  html body.desktop-grid-layout #editorialShell .unified-panel-card.unified-panel-measuring:not(.is-article-reading)
+    > .unified-content-layer .unified-panel-text {
+    width: calc(50% - 98px) !important;
+    max-width: calc(50% - 98px) !important;
   }
   html body.desktop-grid-layout #editorialShell .unified-panel-card:is(
-    .unified-panel-open:not(.unified-panel-settled), .unified-panel-closing
+    .unified-panel-open, .unified-panel-closing
   ):not(.unified-panel-measuring):not(.is-article-reading) > .unified-content-layer .unified-panel-text,
   html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card:is(
-    .unified-panel-open:not(.unified-panel-settled), .unified-panel-closing
+    .unified-panel-open, .unified-panel-closing
   ):not(.unified-panel-measuring):not(.is-article-reading) > .unified-content-layer .unified-panel-text {
     width: var(--panel-motion-text-width1176, max(calc(50% - 98px), var(--panel-opening-text-min, 0px))) !important;
     max-width: var(--panel-motion-text-width1176, max(calc(50% - 98px), var(--panel-opening-text-min, 0px))) !important;
-  }
-  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.unified-panel-open.unified-panel-settled:not(.is-article-reading)
-    > .unified-content-layer .unified-panel-text {
-    width: max(calc(50% - 98px), var(--panel-opening-text-min, 0px)) !important;
-    max-width: max(calc(50% - 98px), var(--panel-opening-text-min, 0px)) !important;
   }
   /* Il disegno dei due separatori Articoli è un pseudo-elemento reale
      NEL layer comune, non un canvas esterno alla pagina. */
@@ -15708,17 +15679,18 @@ html.reading-article-theme-fade-0950::view-transition-new(root) {
    1130: nei soli stati in movimento, la maschera esistente rende
    totalmente trasparenti anche gli ultimi 8px del testo; la sfumatura
    di 5px termina prima della quinta riga alla geometria chiusa di riferimento.
-   Nessun effetto su pannelli chiusi, aperti stabilizzati o mobile.
+   1181: la geometria di ritaglio resta identica anche a pannello aperto
+   stabilizzato; esclusi misurazione, pannelli chiusi e mobile.
    ====================================================================== */
 @media screen and (min-width: 801px) {
-  html body.desktop-grid-layout #editorialShell .unified-panel-card.unified-panel-open:not(.unified-panel-settled):not(.is-article-reading)
+  html body.desktop-grid-layout #editorialShell .unified-panel-card.unified-panel-open:not(.unified-panel-measuring):not(.is-article-reading)
     > .unified-content-layer .unified-panel-text,
   html body.desktop-grid-layout #editorialShell .unified-panel-card.unified-panel-closing:not(.is-article-reading)
     > .unified-content-layer .unified-panel-text {
     max-height: max(0px, calc(100% - 188px)) !important;
     overflow: clip !important;
   }
-  html body.desktop-grid-layout #editorialShell .unified-panel-card.unified-panel-open:not(.unified-panel-settled):not(.is-article-reading)
+  html body.desktop-grid-layout #editorialShell .unified-panel-card.unified-panel-open:not(.unified-panel-measuring):not(.is-article-reading)
     > .unified-content-layer .unified-panel-text.unified-text-edge-fade-0960,
   html body.desktop-grid-layout #editorialShell .unified-panel-card.unified-panel-closing:not(.is-article-reading)
     > .unified-content-layer .unified-panel-text.unified-text-edge-fade-0960 {
