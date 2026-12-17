@@ -15375,53 +15375,7 @@ html.reading-theme-slide-active #contatti { view-transition-name: tema-contatti;
 /* FINE 0934 TEST */
 
 
-/* ======================================================================
-   1163 — Articoli desktop: le due righe dell'elenco conservano pigmenti,
-   gradiente e posizione nominale della 0935/0936. Le bande raster hanno
-   una sola riga colorata e undici trasparenti: stesso criterio dei divisori 1158.
-   Le due immagini sostituiscono i due gradienti, non sono nuove cornici
-   o superfici di composizione. Restano nel blocco testo e ne ereditano
-   l'unica opacita' durante apertura/ritorno del lettore.
-   ====================================================================== */
-.article-rule-raster1163 {display:none!important;}
-@media screen and (min-width: 801px) {
-  html body.desktop-grid-layout #editorialShell
-    #articoli[data-articles-unified="true"] .unified-content-layer
-    .articles-list.article-unified-rules {
-    background-image:none!important;
-  }
-  html body.desktop-grid-layout #editorialShell
-    #articoli[data-articles-unified="true"] .unified-content-layer
-    .articles-list.article-unified-rules > .article-entry:not(:last-child) > img.article-rule-raster1163 {
-    display:block!important;
-    position:absolute!important;
-    box-sizing:border-box!important;
-    bottom:0!important;
-    left:0!important;
-    width:100%!important;
-    max-width:none!important;
-    height:var(--article-rule-raster-height1163,12px)!important;
-    max-height:none!important;
-    object-fit:fill!important;
-    margin:0!important;
-    padding:0!important;
-    border:0!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-    background:none!important;
-    pointer-events:none!important;
-    image-rendering:pixelated;
-    transform:translate(0,var(--article-rule-raster-y1163,0px))!important;
-    transition:none!important;
-    animation:none!important;
-  }
-  html body.desktop-grid-layout #editorialShell
-    #articoli[data-articles-unified="true"] .unified-content-layer
-    .articles-list.article-unified-rules > .article-entry::after {
-    visibility:hidden!important;
-  }
-}
-/* FINE 1163 */
+
 
 
 /* ======================================================================
@@ -17014,5 +16968,49 @@ html body.privacy-active1141 #playVideo {visibility:hidden!important;}
   html body.mobile-content #editorialShell :is(#formazione,#settori,#prospettiva,#fiducia,#articoli,#contatti).mobile-offscreen-close-1153 *::before,
   html body.mobile-content #editorialShell :is(#formazione,#settori,#prospettiva,#fiducia,#articoli,#contatti).mobile-offscreen-close-1153 *::after {
     transition: none !important;
+  }
+}
+
+/* 1185: due piani solidali, nessun ridisegno durante apertura/chiusura. */
+@property --article-common-y1185 {syntax:"<length>";inherits:false;initial-value:0px;}
+@media screen and (min-width:801px) {
+  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card[data-articles-unified="true"] > .unified-content-layer .article-entry::after {display:none!important;}
+  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card > .unified-content-layer > .unified-heading-rigid {
+    zoom:var(--article-raster-scale1185,1)!important;
+    transform:scale(var(--article-raster-inverse1185,1))!important;
+    transform-origin:0 0!important;
+    will-change:transform!important;
+  }
+  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.article-rigid-1185:is(.unified-panel-open,.unified-panel-closing):not(.unified-panel-measuring):not(.is-article-reading) > .unified-content-layer > .unified-heading-rigid {
+    width:var(--article-rigid-w1185,330px)!important;
+    height:var(--article-rigid-h1185,177px)!important;
+    z-index:3!important;
+  }
+  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.article-rigid-1185:is(.unified-panel-open,.unified-panel-closing):not(.unified-panel-measuring):not(.is-article-reading) > .unified-content-layer > .unified-heading-rigid::before {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:var(--article-rigid-night1185);
+    background-repeat:no-repeat;background-position:0 0;
+    background-size:var(--article-rigid-w1185) var(--article-rigid-h1185);
+    image-rendering:pixelated;opacity:var(--article-overview-alpha,1);
+  }
+  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.article-rigid-1185.is-reading-light:is(.unified-panel-open,.unified-panel-closing):not(.unified-panel-measuring):not(.is-article-reading) > .unified-content-layer > .unified-heading-rigid::before {background-image:var(--article-rigid-day1185);}
+  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.article-rigid-1185:is(.unified-panel-open,.unified-panel-closing):not(.unified-panel-measuring):not(.is-article-reading):not(.article-upper-active) .unified-panel-text > .articles-intro {
+    height:var(--article-rigid-intro1185)!important;min-height:var(--article-rigid-intro1185)!important;max-height:var(--article-rigid-intro1185)!important;overflow:clip!important;
+  }
+  html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.article-rigid-1185:is(.unified-panel-open,.unified-panel-closing):not(.unified-panel-measuring):not(.is-article-reading):not(.article-upper-active) .unified-panel-text > .articles-list {
+    width:var(--article-rigid-list1185)!important;max-width:none!important;
+  }
+  @supports (transform:translateY(round(nearest,1px,1px))) {
+    html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.article-rigid-1185:not(.unified-panel-measuring):not(.is-article-reading) {
+      transform:translate3d(0,round(nearest,var(--article-common-y1185),var(--article-physical-step1185,1px)),0)!important;
+    }
+    html body.desktop-grid-layout #editorialShell #articoli.unified-panel-card.article-rigid-1185.unified-panel-open:not(.is-article-reading) {--article-common-y1185:var(--panel-open-shift-y);}
+    html body.desktop-grid-layout #editorialShell:not(.unified-panels-resizing) #articoli.unified-panel-card.article-rigid-1185:not(.is-article-reading) {
+      transition:left var(--panel-motion-duration) var(--panel-motion-easing),
+        --article-common-y1185 var(--panel-motion-duration) var(--panel-motion-easing),
+        width var(--panel-motion-duration) var(--panel-motion-easing),
+        height var(--panel-motion-duration) var(--panel-motion-easing),
+        border-color .34s cubic-bezier(.16,1,.3,1),box-shadow .34s cubic-bezier(.16,1,.3,1)!important;
+    }
   }
 }
