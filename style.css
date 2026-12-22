@@ -8848,6 +8848,13 @@ body.is-global-reading-light .glass-menu a {
     pointer-events: none !important;
   }
 
+  /* 1186: prima della cattura anche una dissolvenza ancora in corso
+     deve raggiungere l'opacita' zero. I contenitori esclusi dalle
+     istantanee autonome restano nel gruppo root, senza cambio di layout. */
+  html.reading-theme-slide-active body.desktop-grid-layout .unified-panel-slot.is-grid-faded {
+    transition: none !important;
+  }
+
   body.desktop-grid-layout .unified-panel-slot.is-grid-returning {
     opacity: 1 !important;
     transform: translateY(0) scale(1) !important;
@@ -14926,12 +14933,12 @@ html body.mobile-content.is-global-reading-light .content-masthead-title::after 
    I livelli della View Transition non ricevono eventi del puntatore;
    gli eventi reali sono protetti dal blocco temporaneo in JavaScript.
    ====================================================================== */
-html.reading-theme-slide-active #formazione { view-transition-name: tema-formazione; }
-html.reading-theme-slide-active #settori { view-transition-name: tema-settori; }
-html.reading-theme-slide-active #prospettiva { view-transition-name: tema-prospettiva; }
-html.reading-theme-slide-active #fiducia { view-transition-name: tema-fiducia; }
-html.reading-theme-slide-active #articoli { view-transition-name: tema-articoli; }
-html.reading-theme-slide-active #contatti { view-transition-name: tema-contatti; }
+html.reading-theme-slide-active #formazione:not(.unified-panel-slot.is-grid-faded > *) { view-transition-name: tema-formazione; }
+html.reading-theme-slide-active #settori:not(.unified-panel-slot.is-grid-faded > *) { view-transition-name: tema-settori; }
+html.reading-theme-slide-active #prospettiva:not(.unified-panel-slot.is-grid-faded > *) { view-transition-name: tema-prospettiva; }
+html.reading-theme-slide-active #fiducia:not(.unified-panel-slot.is-grid-faded > *) { view-transition-name: tema-fiducia; }
+html.reading-theme-slide-active #articoli:not(.unified-panel-slot.is-grid-faded > *) { view-transition-name: tema-articoli; }
+html.reading-theme-slide-active #contatti:not(.unified-panel-slot.is-grid-faded > *) { view-transition-name: tema-contatti; }
 
 @keyframes tema0916-old-down { to { transform: translateY(100%); } }
 @keyframes tema0916-new-down { from { transform: translateY(-100%); } }
@@ -15033,12 +15040,12 @@ html.reading-theme-slide-active #contatti { view-transition-name: tema-contatti;
 /* La cornice desktop gia' esiste come elemento figlio autonomo.
    Scomponiamo il suo layer dalla fotografia acquisita nel 0916. */
 @media (min-width: 801px) {
-  html.reading-theme-slide-active #formazione > .edge-filigree-card { view-transition-name: tema-cornice-formazione; }
-  html.reading-theme-slide-active #settori > .edge-filigree-card { view-transition-name: tema-cornice-settori; }
-  html.reading-theme-slide-active #prospettiva > .edge-filigree-card { view-transition-name: tema-cornice-prospettiva; }
-  html.reading-theme-slide-active #fiducia > .edge-filigree-card { view-transition-name: tema-cornice-fiducia; }
-  html.reading-theme-slide-active #articoli > .edge-filigree-card { view-transition-name: tema-cornice-articoli; }
-  html.reading-theme-slide-active #contatti > .edge-filigree-card { view-transition-name: tema-cornice-contatti; }
+  html.reading-theme-slide-active #formazione:not(.unified-panel-slot.is-grid-faded > *) > .edge-filigree-card { view-transition-name: tema-cornice-formazione; }
+  html.reading-theme-slide-active #settori:not(.unified-panel-slot.is-grid-faded > *) > .edge-filigree-card { view-transition-name: tema-cornice-settori; }
+  html.reading-theme-slide-active #prospettiva:not(.unified-panel-slot.is-grid-faded > *) > .edge-filigree-card { view-transition-name: tema-cornice-prospettiva; }
+  html.reading-theme-slide-active #fiducia:not(.unified-panel-slot.is-grid-faded > *) > .edge-filigree-card { view-transition-name: tema-cornice-fiducia; }
+  html.reading-theme-slide-active #articoli:not(.unified-panel-slot.is-grid-faded > *) > .edge-filigree-card { view-transition-name: tema-cornice-articoli; }
+  html.reading-theme-slide-active #contatti:not(.unified-panel-slot.is-grid-faded > *) > .edge-filigree-card { view-transition-name: tema-cornice-contatti; }
 }
 
 /* 0921/1059 — Sorgenti delle diapositive desktop.
